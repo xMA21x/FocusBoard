@@ -1,6 +1,6 @@
-; FocusBoard Windows installer (Inno Setup 6)
+; FocusBoard V3 Windows installer
 #define MyAppName "FocusBoard"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "3.0.0"
 #define MyAppPublisher "FocusBoard"
 #define MyAppExeName "FocusBoard.exe"
 
@@ -14,7 +14,7 @@ DefaultGroupName=FocusBoard
 UninstallDisplayIcon={app}\{#MyAppExeName}
 SetupIconFile=assets\FocusBoard.ico
 OutputDir=installer
-OutputBaseFilename=FocusBoard-Setup
+OutputBaseFilename=FocusBoard-V3-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -36,7 +36,7 @@ Name: "{group}\FocusBoard"; Filename: "{app}\{#MyAppExeName}"
 Name: "{autodesktop}\FocusBoard"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch FocusBoard"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Launch FocusBoard V3"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-; Keep %LOCALAPPDATA%\FocusBoard so usage history is not deleted on uninstall.
+; Keep %LOCALAPPDATA%\FocusBoard so the existing usage.db is preserved.
