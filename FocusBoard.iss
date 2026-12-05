@@ -5,7 +5,7 @@
 #define MyAppExeName "FocusBoard.exe"
 
 [Setup]
-AppId={{B7C2C5D8-43B4-4F65-A9A4-FOCUSBOARD2026}
+AppId={{B7C2C5D8-43B4-4F65-A9A4-5C6D7E8F9012}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
