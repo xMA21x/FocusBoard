@@ -5,12 +5,12 @@
 #define MyAppExeName "FocusBoard.exe"
 
 [Setup]
-AppId={{B7C2C5D8-43B4-4F65-A9A4-5C6D7E8F9012}
+AppId={{D93F1A62-8B41-4D1C-A7E5-63F2B9C4D810}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={autopf}\FocusBoard
-DefaultGroupName=FocusBoard
+DefaultDirName={autopf}\FocusBoard V3
+DefaultGroupName=FocusBoard V3
 UninstallDisplayIcon={app}\{#MyAppExeName}
 SetupIconFile=assets\FocusBoard.ico
 OutputDir=installer
@@ -32,8 +32,8 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 Source: "dist\FocusBoard.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\FocusBoard"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\FocusBoard"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{group}\FocusBoard V3"; Filename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\FocusBoard V3"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch FocusBoard V3"; Flags: nowait postinstall skipifsilent
