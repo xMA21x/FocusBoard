@@ -16,7 +16,7 @@ from tkinter import ttk, filedialog, messagebox
 if sys.platform != "win32":
     raise SystemExit("FocusBoard V2 currently requires Windows 10 or Windows 11.")
 
-APP_TITLE = "FocusBoard V2"
+APP_TITLE = "FocusBoard V3"
 DATA_DIR = Path(os.getenv("LOCALAPPDATA", str(Path.home()))) / "FocusBoard"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA_DIR / "usage.db"
@@ -173,7 +173,7 @@ class FocusBoard:
     def _build(self):
         head=tk.Frame(self.root,bg=BG);head.pack(fill="x",padx=22,pady=(17,11))
         tk.Label(head,text="FOCUSBOARD",bg=BG,fg=TEXT,font=("Segoe UI",21,"bold")).pack(side="left")
-        tk.Label(head,text="  V2  /  APP USAGE ANALYTICS",bg=BG,fg=MUTED,font=("Segoe UI",9,"bold")).pack(side="left",pady=(10,0))
+        tk.Label(head,text="  V3  /  APP USAGE ANALYTICS",bg=BG,fg=MUTED,font=("Segoe UI",9,"bold")).pack(side="left",pady=(10,0))
         self.status=tk.Label(head,text="● TRACKING",bg=BG,fg=GREEN,font=("Segoe UI",9,"bold"));self.status.pack(side="right",padx=9)
         self.pause_btn=tk.Button(head,text="Pause",command=self.toggle_pause,bg=PANEL2,fg=TEXT,relief="flat",padx=14,pady=7);self.pause_btn.pack(side="right")
 
@@ -337,7 +337,7 @@ class FocusBoard:
                 if sec==0:color="#202d42"
                 else:
                     # Blend from muted blue to vivid green using a few discrete levels.
-                    color=["#34445d","#345f70","#348c80","#48b995","#64e0aa"][min(4,int(intensity*5))]
+                    color=[PANEL2,LINE,ACCENT,CYAN,GREEN][min(4,int(intensity*5))]
                 x=left+hour*cellw
                 c.create_rectangle(x,top+row*11,x+max(2,cellw-1),top+row*11+8,fill=color,outline="")
 
@@ -391,7 +391,7 @@ class FocusBoard:
         tk.Button(win,text="Save goal",command=save,bg=ACCENT,fg="white",relief="flat",padx=15,pady=7).pack(pady=15)
 
     def export_csv(self):
-        path=filedialog.asksaveasfilename(defaultextension=".csv",filetypes=[("CSV","*.csv")],initialfile="focusboard-v2.csv")
+        path=filedialog.asksaveasfilename(defaultextension=".csv",filetypes=[("CSV","*.csv")],initialfile="focusboard-v3.csv")
         if not path:return
         try:
             with open(path,"w",newline="",encoding="utf-8-sig") as f:
@@ -410,7 +410,7 @@ class FocusBoard:
         <body><main><h1>FOCUSBOARD · USAGE REPORT</h1><small>{start.isoformat()} — {end.isoformat()} · Generated {datetime.now().strftime('%Y-%m-%d %H:%M')}</small>
         <section><h2>Total: {fmt(total)}</h2><p>Applications used: {len(rows)}</p></section>
         <table><tr><th>Application</th><th>Category</th><th>Time used</th><th>Hours</th></tr>{trs}</table>
-        <p><small>Generated locally by FocusBoard V2.</small></p></main></body></html>"""
+        <p><small>Generated locally by FocusBoard V3.</small></p></main></body></html>"""
         try:
             Path(path).write_text(html,encoding="utf-8");webbrowser.open(Path(path).as_uri())
             messagebox.showinfo("Report created","HTML report saved and opened in your browser. Use Print → Save as PDF if you want a PDF.")
